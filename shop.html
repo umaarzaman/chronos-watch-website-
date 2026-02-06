@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection | CHRONOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        deep: '#050505',
+                        silver: '#E0E0E0'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body class="bg-deep text-white antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 glass-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-widest text-white">CHRONOS</a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="index.html" class="text-gray-300 hover:text-gold transition">HOME</a>
+                <a href="shop.html" class="text-gold transition">COLLECTION</a>
+                <a href="about.html" class="text-gray-300 hover:text-gold transition">STORY</a>
+                <a href="contact.html" class="text-gray-300 hover:text-gold transition">CONTACT</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button onclick="toggleTheme()" class="text-white hover:text-gold transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+                <div class="relative cursor-pointer hover:text-gold transition">
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-gold text-deep text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-12 text-center bg-neutral-900 border-b border-gray-800">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4">The Collection</h1>
+        <p class="text-gray-400">Precision. Elegance. Mastery.</p>
+    </header>
+
+    <!-- Shop Layout -->
+    <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row gap-12">
+
+        <!-- Sidebar Filters -->
+        <aside class="w-full md:w-64 space-y-8 flex-shrink-0">
+            <div>
+                <h3 class="font-serif font-bold text-lg mb-4 text-gold">Sort By</h3>
+                <select id="sort-select"
+                    class="w-full bg-neutral-900 border border-gray-700 text-gray-300 px-3 py-2 rounded focus:border-gold outline-none">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="newest">Newest Arrivals</option>
+                </select>
+            </div>
+
+            <div>
+                <h3 class="font-serif font-bold text-lg mb-4 text-gold">Material</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Gold (18k)</span></label></li>
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Stainless Steel</span></label></li>
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Titanium</span></label></li>
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Carbon Fiber</span></label></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-serif font-bold text-lg mb-4 text-gold">Strap</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Leather</span></label></li>
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Metal Link</span></label></li>
+                    <li><label class="flex items-center space-x-2 cursor-pointer hover:text-white"><input
+                                type="checkbox" class="form-checkbox text-gold rounded border-gray-700 bg-neutral-900">
+                            <span>Rubber</span></label></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="flex-grow">
+            <!-- Products are injected by JS -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loading State -->
+                <div class="col-span-full text-center py-20 text-gray-500">Loading fine timepieces...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+        &copy; 2026 Chronos Watch co.
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos Gold Elite | CHRONOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        deep: '#050505',
+                        silver: '#E0E0E0'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- OrbitControls needs a separate import typically if using raw Three.js CDN, but often included in bundles. 
+         Let's try the examples CDN path for OrbitControls -->
+    <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body class="bg-deep text-white antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 glass-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-widest text-white">CHRONOS</a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="index.html" class="text-gray-300 hover:text-gold transition">HOME</a>
+                <a href="shop.html" class="text-gold transition">COLLECTION</a>
+                <a href="about.html" class="text-gray-300 hover:text-gold transition">STORY</a>
+                <a href="contact.html" class="text-gray-300 hover:text-gold transition">CONTACT</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button onclick="toggleTheme()" class="text-white hover:text-gold transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+                <div class="relative cursor-pointer hover:text-gold transition">
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-gold text-deep text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 min-h-screen flex flex-col lg:flex-row">
+
+        <!-- Left: 3D Viewer -->
+        <!-- Left: Image / 3D Viewer -->
+        <!-- Left: Image / 3D Viewer -->
+        <div id="image-container"
+            class="w-full lg:w-3/5 h-[60vh] lg:h-screen bg-neutral-900 relative flex items-center justify-center overflow-hidden group">
+            <!-- Real Image View (Hidden by default, shown via JS) -->
+            <img id="product-real-image" src=""
+                class="hidden w-full h-full object-contain transition-transform duration-200 ease-out origin-center cursor-crosshair z-10"
+                alt="Product Image">
+
+            <!-- 3D Canvas (Shown by default unless image is present) -->
+            <canvas id="product-canvas" class="absolute inset-0 w-full h-full cursor-move outline-none z-0"></canvas>
+
+            <div id="interaction-hint"
+                class="absolute bottom-8 left-8 text-neutral-500 text-sm pointer-events-none z-20">
+                <p>DRAG TO ROTATE • SCROLL TO ZOOM</p>
+            </div>
+
+            <!-- Optional Toggle -->
+            <!-- <button id="view-toggle" ...> (Commented out to keep clean unless requested) -->
+        </div>
+
+        <!-- Right: Details -->
+        <div class="w-full lg:w-2/5 p-8 lg:p-16 overflow-y-auto lg:h-screen custom-scrollbar">
+            <div class="fade-in-up">
+                <a href="shop.html"
+                    class="text-xs text-gold uppercase tracking-widest mb-4 inline-block hover:underline">← Back to
+                    Collection</a>
+                <h1 class="text-4xl md:text-5xl font-serif font-bold mb-2">Minimalist stainless steel dress watch</h1>
+                <p class="text-2xl text-gold font-bold mb-6">$1,250</p>
+
+                <p class="text-gray-400 leading-relaxed mb-8">
+                    The Chronos Gold Elite represents the pinnacle of modern horology. Featuring a 46mm titanium-gold
+                    alloy case,
+                    sapphire crystal glass, and our signature automatic movement visible through the exhibition
+                    caseback.
+                </p>
+
+                <!-- Customization -->
+                <div class="mb-8 space-y-6">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3">Band Material</h3>
+                        <div class="flex space-x-3">
+                            <button
+                                class="w-10 h-10 rounded-full bg-[#4a3c31] border-2 border-white focus:ring-2 ring-gold"
+                                onclick="changeBand('leather')" title="Leather"></button>
+                            <button
+                                class="w-10 h-10 rounded-full bg-[#E0E0E0] border-2 border-gray-600 focus:ring-2 ring-gold"
+                                onclick="changeBand('silver')" title="Silver Link"></button>
+                            <button
+                                class="w-10 h-10 rounded-full bg-[#111111] border-2 border-gray-600 focus:ring-2 ring-gold"
+                                onclick="changeBand('black')" title="Black Rubber"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4 mb-12">
+                    <button
+                        onclick="addToCart({id:1, name:'Chronos Gold Elite', price:1250, image: 'assets/watch-1.jpg'})"
+                        class="flex-1 bg-gold text-deep py-4 font-bold text-lg hover:bg-white transition duration-300">ADD
+                        TO CART</button>
+                    <button class="px-6 border border-gray-700 hover:border-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Specs -->
+                <div class="border-t border-gray-800 pt-8">
+                    <h3 class="font-serif font-bold text-xl mb-4">Specifications</h3>
+                    <dl class="space-y-2 text-sm text-gray-400">
+                        <div class="flex justify-between">
+                            <dt>Movement</dt>
+                            <dd class="text-white">Swiss Automatic Calibre 5</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt>Case Material</dt>
+                            <dd class="text-white">18k Gold Plated Steel</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt>Water Resistance</dt>
+                            <dd class="text-white">100m / 330ft</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt>Case Diameter</dt>
+                            <dd class="text-white">42mm</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/shop.js"></script>
+    <script src="js/main.js"></script>
+    <script type="module" src="js/product_viewer.js"></script>
+    <script type="module">
+        // Module functions
+        import { updateStrapMaterial } from './js/product_viewer.js';
+        window.changeBand = (type) => {
+            updateStrapMaterial(type);
+        };
+
+        // Dynamic Data & Image Loading
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const imageParam = params.get('image');
+            const idParam = params.get('id');
+
+            // 1. Dynamic Product Data
+            if (idParam && typeof window.products !== 'undefined') {
+                const product = window.products.find(p => p.id == idParam);
+                if (product) {
+                    const titleEl = document.querySelector('h1');
+                    const priceEl = document.querySelector('.text-2xl.text-gold');
+
+                    if (titleEl) titleEl.innerText = product.name;
+                    if (priceEl) priceEl.innerText = `$${product.price.toLocaleString()}`;
+
+                    const addBtn = document.querySelector('button[onclick^="addToCart"]');
+                    if (addBtn) {
+                        const imgToUse = imageParam || product.image;
+                        const nameEscaped = product.name.replace(/'/g, "\\'");
+                        addBtn.setAttribute('onclick', `addToCart({id: ${product.id}, name: '${nameEscaped}', price: ${product.price}, image: '${imgToUse}'})`);
+                    }
+                }
+            }
+
+            // 2. Image Handling
+            const imgEl = document.getElementById('product-real-image');
+            const canvasEl = document.getElementById('product-canvas');
+            const hintEl = document.getElementById('interaction-hint');
+            const container = document.getElementById('image-container');
+
+            if (imageParam && !imageParam.includes('gradient')) {
+                const decodedSrc = decodeURIComponent(imageParam);
+                imgEl.src = decodedSrc;
+
+                imgEl.classList.remove('hidden');
+                canvasEl.classList.add('hidden');
+                if (hintEl) hintEl.innerText = "HOVER TO ZOOM";
+                if (hintEl) hintEl.style.display = 'block';
+
+                if (container) {
+                    container.addEventListener('mousemove', function (e) {
+                        const rect = container.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width;
+                        const y = (e.clientY - rect.top) / rect.height;
+                        imgEl.style.transformOrigin = `${x * 100}% ${y * 100}%`;
+                        imgEl.style.transform = "scale(2)";
+                    });
+
+                    container.addEventListener('mouseleave', function () {
+                        imgEl.style.transform = "scale(1)";
+                        imgEl.style.transformOrigin = "center center";
+                    });
+                }
+            }
+        });
+
+        // Simple View Toggle (if we enabled the button)
+        window.toggleView = () => {
+            const imgEl = document.getElementById('product-real-image');
+            const canvasEl = document.getElementById('product-canvas');
+
+            if (imgEl.classList.contains('hidden')) {
+                imgEl.classList.remove('hidden');
+                canvasEl.classList.add('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                canvasEl.classList.remove('hidden');
+            }
+        };
+    </script>
+</body>
+
+</html>

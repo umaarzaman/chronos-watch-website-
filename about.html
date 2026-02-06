@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | CHRONOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        deep: '#050505',
+                        silver: '#E0E0E0'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-deep text-white antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 glass-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-widest text-white">CHRONOS</a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="index.html" class="text-gray-300 hover:text-gold transition">HOME</a>
+                <a href="shop.html" class="text-gray-300 hover:text-gold transition">COLLECTION</a>
+                <a href="about.html" class="text-gold transition">STORY</a>
+                <a href="contact.html" class="text-gray-300 hover:text-gold transition">CONTACT</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button onclick="toggleTheme()" class="text-white hover:text-gold transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+                <div class="relative cursor-pointer hover:text-gold transition">
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-gold text-deep text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="relative py-32 text-center bg-neutral-900 border-b border-gray-800">
+        <h1 class="text-5xl md:text-6xl font-serif font-bold mb-6">The Legacy</h1>
+        <p class="max-w-2xl mx-auto text-gray-400 text-lg px-6">Born from a desire to merge traditional Swiss
+            craftsmanship with futuristic design.</p>
+    </div>
+
+    <!-- Content -->
+    <section class="max-w-4xl mx-auto px-6 py-20">
+        <div class="space-y-16">
+            <div class="flex flex-col md:flex-row items-center gap-12 group">
+                <div class="w-full md:w-1/2 h-64 bg-gray-800 rounded-lg overflow-hidden relative">
+                    <!-- Placeholder -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-gold to-black opacity-30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-gray-500 font-serif text-2xl">
+                        The Old City</div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl font-serif font-bold mb-4 text-gold">2010: Roots in Lahore</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Our journey began in the vibrant heart of Lahore. Inspired by the intricate symmetry of Mughal
+                        architecture and the timeless pulse of the walled city, we set out to create timepieces that
+                        honor our rich heritage while embracing modernity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12 group">
+                <div class="w-full md:w-1/2 h-64 bg-gray-800 rounded-lg overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-tl from-silver to-black opacity-30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-gray-500 font-serif text-2xl">
+                        Karachi Studio</div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl font-serif font-bold mb-4 text-gold">2018: Expansion to the Coast</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We expanded our design studio to Karachi, infusing the resilience and industrial energy of the
+                        port city into our craft. This era marked our shift towards advanced materials like carbon fiber
+                        and titanium, catering to the new generation of Pakistani leaders.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12 group">
+                <div class="w-full md:w-1/2 h-64 bg-gray-800 rounded-lg overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-black opacity-30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-gray-500 font-serif text-2xl">
+                        Nationwide</div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl font-serif font-bold mb-4 text-gold">Today</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        From the peaks of the North to the shores of the Arabian Sea, CHRONOS is now the definitive
+                        luxury watchmaker for Pakistan. We blend Swiss precision with the soul of the Indus.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+        &copy; 2026 Chronos Watch co.
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
